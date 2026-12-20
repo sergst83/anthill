@@ -37,6 +37,12 @@ public final class Constants {
     public static final int MARK_WEIGHT = 255;
     public static final int MAX_MARK_WEIGHT = MARK_WEIGHT * MAX_ANT_COUNT;
 
+    /** Радиус «рядом с норкой», клеток мира. Муравей дальше — «далеко от дома». */
+    public static final int HOME_RADIUS_CELLS = 2;
+
+    /** Сколько последних дампов держать для тренда занятости регионов (мин/макс/среднее). */
+    public static final int OCCUPANCY_WINDOW = 10;
+
     public static final Function<Integer, Integer> MARK_REMOVE_FUNCTION =
             value -> (int) (value.doubleValue() - MARK_REMOVE_PER_TICK_PERCENT * value.doubleValue() / 100);
 }

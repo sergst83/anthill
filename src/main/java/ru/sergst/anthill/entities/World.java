@@ -2,6 +2,7 @@ package ru.sergst.anthill.entities;
 
 import lombok.Getter;
 import lombok.val;
+import ru.sergst.anthill.Telemetry;
 
 import javax.swing.Timer;
 import javax.swing.*;
@@ -27,6 +28,9 @@ public class World extends JPanel implements ActionListener {
     private final Map<Rectangle, Integer> markedAreas = new HashMap<>();
 
     private int collectedFoods = 0;
+    private int tick = 0;
+
+    private final Telemetry telemetry = new Telemetry();
 
     public World() {
         init();
@@ -68,6 +72,7 @@ public class World extends JPanel implements ActionListener {
     }
 
     private void computeWorldTick() {
+        tick++;
         if (!foods.isEmpty() && ants.size() < MAX_ANT_COUNT) {
             initNewAnt();
         }
@@ -164,9 +169,11 @@ public class World extends JPanel implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         computeWorldTick();
         repaint();
+        telemetry.observe(this, tick);
 
         if (foods.isEmpty() && ants.stream().noneMatch(Ant::isWithFood)) {
             System.out.printf("Collected all foods: %s. Stop!\n", collectedFoods);
+            telemetry.dump(this, tick);
             timer.stop();
         }
     }
