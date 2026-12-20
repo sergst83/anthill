@@ -22,13 +22,12 @@ Throwaway-инструменты живут в каталоге `tools/` (исх
 
 ## Структура и выполнение
 
-- Одномодульный проект (`settings.gradle` задаёт только `rootProject.name`). Исходники: `src/main/java`, пакет `ru.sergst.anthill`; подпакеты `config` (Constants) и `entities` (Ant, AntHome, Entity, Food, World, WorldState); корневой пакет: Main, Telemetry, Util.
+- Одномодульный проект (`settings.gradle` задаёт только `rootProject.name`). Исходники: `src/main/java`, пакет `ru.sergst.anthill`; подпакеты `config` (Constants) и `entities` (Ant, AntHome, Entity, Food, World); корневой пакет: Main, Telemetry, Util.
 - Вход: `ru.sergst.anthill.Main` — JFrame "Ant hill" (Swing) с `World` (JPanel).
 - Кнопка «Pause»/«Resume» в главном окне (нижняя панель) — стоп/старт таймера симуляции. Симуляция тикает через `javax.swing.Timer` с интервалом `DELAY=10` мс; цикл в `World.actionPerformed` → `computeWorldTick` (тики, спавн муравьёв до `MAX_ANT_COUNT=20`, сбор еды муравьями у дома, compute сущностей, испарение феромона).
 - Останов симуляции: когда еда собрана, а муравьи без еды — печать `Collected all foods: N. Stop!` и `timer.stop()`.
 - Запуск без IDE: `java -cp build/classes/java/main ru.sergst.anthill.Main` (или из jar: `java -cp build/libs/anthill-1.0-SNAPSHOT.jar ru.sergst.anthill.Main`); Main-Class в манифесте отсутствует.
 - `bin/` — устаревшие скомпилированные классы IDE (не исходники).
-- `src/main/java/ru/sergst/anthill/entities/WorldState.java` — неотслеживаемый в git, сейчас не используется кодом.
 - `World` (JPanel + Timer) можно создавать без GUI — подходит для тестов.
 
 ## Особенности кода
