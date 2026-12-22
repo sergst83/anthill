@@ -1,3 +1,4 @@
+import ru.sergst.anthill.entities.Ant;
 import ru.sergst.anthill.entities.World;
 
 import java.io.File;
@@ -45,6 +46,17 @@ public class RunSim {
             computeWorldTick.setAccessible(true);
             for (int i = 0; i < ticks; i++) {
                 computeWorldTick.invoke(world);
+                if (i % 1000 == 0) {
+                    long withFood = world.getAnts().stream().filter(Ant::isWithFood).count();
+                    double minDist = world.getAnts().stream().filter(Ant::isWithFood)
+                            .mapToDouble(ant -> ant.getLocation().distance(world.getAntHomes().get(0).getLocation()))
+                            .min().orElse(-1);
+                    System.out.printf("STAT tick=%d ants=%d withFood=%d foods=%d marked=%d collected=%d atHome=%d minDist=%.1f blocked=%d escaped=%d moved=%d wfMoved=%d nearHome=%d %s%n",
+                            i, world.getAnts().size(), withFood,
+                            world.getFoods().size(), world.markCount(), world.getCollectedFoods(),
+                            world.getAnts().stream().filter(ant -> ant.intersects(world.getAntHomes().get(0))).count(), minDist,
+                            world.debugBlockedLastTick, world.debugEscapedLastTick, world.debugMovedLastTick, world.debugWithFoodMovedLastTick, world.debugWithFoodNearHomeLastTick, world.debugSnapshot());
+                }
             }
         } catch (ReflectiveOperationException e) {
             e.printStackTrace();

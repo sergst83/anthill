@@ -63,7 +63,7 @@ public class RenderFrames {
         // либо тик frame2MaxTicks после frame_1.
         boolean frame3Saved = false;
         while (!frame3Saved) {
-            if (world.getMarkedAreas().isEmpty()) {
+            if (world.markCount() == 0) {
                 saveFrame(world, outputDir + "/frame_3.png");
                 frame3Saved = true;
                 break;

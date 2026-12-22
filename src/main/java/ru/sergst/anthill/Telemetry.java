@@ -67,28 +67,26 @@ public final class Telemetry {
         val ants = world.getAnts();
         val foods = world.getFoods();
         val homes = world.getAntHomes();
-        val marked = world.getMarkedAreas();
 
         int foodUnits = foods.stream().mapToInt(Food::getFoodCount).sum();
         int foodPiles = foods.size();
         int withFood = (int) ants.stream().filter(Ant::isWithFood).count();
-        int markSum = marked.values().stream().mapToInt(Integer::intValue).sum();
-        int markCount = marked.size();
-        int markAvg = markCount == 0 ? 0 : markSum / markCount;
-        int markMin = markCount == 0 ? 0 : marked.values().stream().mapToInt(Integer::intValue).min().orElse(0);
-        int markMax = markCount == 0 ? 0 : marked.values().stream().mapToInt(Integer::intValue).max().orElse(0);
+        int markCount = world.markCount();
+        int markSum = world.markSum();
+        int markMin = world.markMin();
+        int markMax = world.markMax();
         final int regions = WORLD_REGIONS;
         final int bucketSize = Constants.WORLD_WIDTH / regions;
 
         System.out.printf("== TICK=%d RUN=%b ANT=%d FOOD_PILES=%d FOOD_UNITS=%d COLLECTED=%d MARKED=%d MARK_SUM=%d MARK_AVG=%d MARK_MIN=%d MARK_MAX=%d WITH_FOOD=%d ==\n",
                 tick, world.getTimer().isRunning(), ants.size(), foodPiles, foodUnits,
-                world.getCollectedFoods(), markCount, markSum, markAvg, markMin, markMax, withFood);
+                world.getCollectedFoods(), markCount, markSum, markCount == 0 ? 0 : markSum / markCount, markMin, markMax, withFood);
 
         printRegionGrid("ANTS_REGION (" + regions + "x" + regions + ", bucket " + bucketSize + "):",
                 regionGrid(ants.stream().map(a -> (Rectangle) a).collect(Collectors.toList()), bucketSize, regions));
 
         printRegionGrid("MARK_REGION (" + regions + "x" + regions + ", bucket " + bucketSize + "):",
-                regionGrid(new ArrayList<>(marked.keySet()), bucketSize, regions));
+                regionGrid(world.markedCells(), bucketSize, regions));
 
         int[] occ = occupancyCounts(ants.stream().map(a -> (Rectangle) a).collect(Collectors.toList()), bucketSize, regions);
         recentMaxima.add(occ);

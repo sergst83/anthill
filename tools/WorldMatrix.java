@@ -5,7 +5,6 @@ import ru.sergst.anthill.entities.World;
 
 import java.awt.Rectangle;
 import java.lang.reflect.Method;
-import java.util.Map;
 
 public class WorldMatrix {
     public static void main(String[] args) throws Exception {
@@ -39,10 +38,8 @@ public class WorldMatrix {
                 return 'm';
             }
         }
-        for (Map.Entry<Rectangle, Integer> e : world.getMarkedAreas().entrySet()) {
-            if (e.getKey().intersects(cell)) {
-                return 'P';
-            }
+        if (world.markAt(cx, cy) > 0) {
+            return 'P';
         }
         return ' ';
     }
